@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic appointments</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Clinic appointments</h1>
+  <button id="new" class="primary">New appointment</button>
+</header>
+<main>
+  <section class="filters" aria-label="Filters">
+    <div class="day">
+      <button id="prev" aria-label="Previous day">&larr;</button>
+      <input type="date" id="f-date" aria-label="Date">
+      <button id="next" aria-label="Next day">&rarr;</button>
+      <button id="all">All dates</button>
+    </div>
+    <select id="f-doctor" aria-label="Doctor"></select>
+    <select id="f-status" aria-label="Status">
+      <option value="">Any status</option><option value="booked">Booked</option>
+      <option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+    </select>
+    <input type="search" id="f-q" placeholder="Search name or phone" aria-label="Search name or phone">
+  </section>
+  <p id="summary" role="status"></p>
+  <ul id="list"></ul>
+</main>
+
+<dialog id="dialog" aria-labelledby="form-title">
+  <form id="form" novalidate>
+    <h2 id="form-title">New appointment</h2>
+    <label>Patient name <input name="patient" maxlength="80" autocomplete="off"></label>
+    <label>Phone <input name="phone" type="tel" maxlength="20" autocomplete="off"></label>
+    <label>Doctor <select name="doctor_id"></select></label>
+    <div class="row">
+      <label>Date <input name="date" type="date"></label>
+      <label>Length <select name="duration">
+        <option value="15">15 min</option><option value="30" selected>30 min</option>
+        <option value="45">45 min</option><option value="60">60 min</option></select></label>
+      <label>Time <select name="time"></select></label>
+    </div>
+    <label>Reason (optional) <textarea name="reason" rows="2" maxlength="300"></textarea></label>
+    <p id="error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="close">Close</button>
+      <button class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
